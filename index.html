@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alein Phorsa | Beyond Our Stars</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font and colors */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            --color-navy: #1c2b4d; /* Kaḥly / Navy Blue */
+            --color-dark: #0a0a0a; /* Near Black */
+            --color-accent: #4A5348; /* Dark Olive (from logo) */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #f0f0f0;
+            background-color: var(--color-dark);
+            /* Set the background image with a dark overlay for better text contrast */
+            background-image: url('https://static.vecteezy.com/system/resources/thumbnails/023/142/434/small_2x/planet-earth-and-the-solar-system-space-study-and-research-photo.JPEG');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Overlay for background image contrast */
+        .background-overlay {
+            background-color: rgba(0, 0, 0, 0.75); /* Dark transparent layer */
+            min-height: 100vh;
+        }
+
+        /* Styling for the Get Started button */
+        .get-started-button {
+            background-color: var(--color-accent);
+            transition: all 0.2s;
+        }
+        .get-started-button:hover {
+            background-color: #5d675b; /* Slightly lighter shade for hover */
+            box-shadow: 0 4px 15px rgba(74, 83, 72, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Button Style */
+        .nav-button {
+            transition: color 0.2s, border-color 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-button:hover {
+            color: #a7b7ff; /* Light blue on hover */
+            border-color: #a7b7ff;
+        }
+
+        /* Content Card Styling */
+        .content-card {
+            background-color: rgba(28, 43, 77, 0.9); /* Semi-transparent Navy Blue */
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Spinner for loading state */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #3b82f6; /* Blue */
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-overlay">
+
+        <!-- Navigation Bar -->
+        <nav class="sticky top-0 z-50 bg-gray-900 bg-opacity-90 shadow-xl border-b border-navy-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <!-- Logo and Team Name -->
+                    <a href="#" onclick="showSection('hero'); return false;" class="flex items-center group focus:outline-none">
+                        <!-- Replaced local path with uploaded image URL and added fallback -->
+                        <img src="uploaded:image_ee5103.png-a609d3bc-0b24-4667-b239-293342d2a217" 
+                             alt="Alein Phorsa Logo" 
+                             class="h-20 w-30 rounded-full mr-4 transform group-hover:scale-105 transition duration-300"
+                             onerror="this.onerror=null; this.src='https://placehold.co/80x80/4A5348/ffffff?text=AP+Logo';">
+                        <span class="text-3xl font-extrabold text-white tracking-wider group-hover:text-cyan-200 transition duration-300">ALEIN PHORSA</span>
+                    </a>
+                    <!-- Navigation Links -->
+                    <div class="flex space-x-6">
+                        <button onclick="showSection('hero')" class="nav-button text-lg font-medium text-gray-300 hover:text-white py-2 px-2 rounded-lg">Home</button>
+                        <button onclick="showSection('about-us')" class="nav-button text-lg font-medium text-gray-300 hover:text-white py-2 px-2 rounded-lg">About Us</button>
+                        <button onclick="showSection('term-fues')" class="nav-button text-lg font-medium text-gray-300 hover:text-white py-2 px-2 rounded-lg">Mission & Terms</button>
+                        <button onclick="showSection('our-team')" class="nav-button text-lg font-medium text-gray-300 hover:text-white py-2 px-2 rounded-lg">Our Team</button>
+                        <button onclick="showSection('classifier')" class="nav-button text-lg font-medium text-gray-300 hover:text-white py-2 px-2 rounded-lg">Classifier</button>
+                        <button onclick="showSection('quiz')" class="nav-button text-lg font-medium text-gray-300 hover:text-white py-2 px-2 rounded-lg">Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Wrapper -->
+        <main class="py-16 md:py-24 max-w-5xl mx-auto px-4">
+            <div id="content-display" class="w-full">
+
+                <!-- 1. Hero Section (Default View) -->
+                <section id="hero-section" class="flex flex-col items-center justify-center text-center">
+                    <h1 class="text-6xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-200 mb-4 animate-pulse">
+                        ALEIN PHORSA
+                    </h1>
+                    <p class="text-2xl md:text-4xl font-light text-white mb-10">
+                        <span class="text-yellow-400">✨</span> Beyond Our Stars
+                    </p>
+
+                    <!-- Get Started Button (Accent Color) - Points to Quiz -->
+                    <button onclick="showSection('quiz')" class="get-started-button text-white font-bold py-4 px-12 rounded-full shadow-lg text-xl md:text-2xl tracking-wider uppercase focus:outline-none focus:ring-4 focus:ring-opacity-50 focus:ring-white">
+                        Get Started (Quiz)
+                    </button>
+                </section>
+
+                <!-- 2. About Us Section -->
+                <section id="about-us-section" class="hidden content-card p-8 rounded-2xl shadow-2xl">
+                    <h2 class="text-4xl font-bold mb-6 text-white border-b-2 border-cyan-400 pb-2">About Us</h2>
+                    <p class="text-lg leading-relaxed text-gray-200">
+                        Alein Phorsa is a passionate team deeply focused on space exploration and discovery. We leverage the power of Artificial Intelligence (AI) and advanced smart technologies to analyze cosmic data, gain deeper insights into the universe, and push the limits of astronomical understanding. Our work is driven by curiosity and the desire to explore the unknown.
+                    </p>
+                </section>
+
+                <!-- 3. Mission & Terms Section (Interpretation of "Term Fues") -->
+                <section id="term-fues-section" class="hidden content-card p-8 rounded-2xl shadow-2xl">
+                    <h2 class="text-4xl font-bold mb-6 text-white border-b-2 border-cyan-400 pb-2">Mission & Community Guidelines</h2>
+                    
+                    <h3 class="text-2xl font-semibold mt-4 mb-2 text-cyan-300">Community Guidelines</h3>
+                    <ul class="list-disc list-inside text-lg leading-relaxed text-gray-200 space-y-2 pl-4">
+                        <li>Be Respectful: Treat everyone kindly and refrain from any bullying or harassment.</li>
+                        <li>Content Ownership: Logos, designs, and posts belong to Alein Phorsa. Use requires explicit permission.</li>
+                        <li>Privacy: Your information remains private and secure according to our privacy policy.</li>
+                        <li>Voluntary Participation: Joining activities is optional. We are not responsible for any personal loss.</li>
+                        <li>Updates: Terms and guidelines may change; members will be informed promptly.</li>
+                    </ul>
+                    
+                    <h3 class="text-2xl font-semibold mt-6 mb-2 text-cyan-300">Commercial Terms of Engagement (Terms & Fees)</h3>
+                    <p class="text-lg leading-relaxed text-gray-200">
+                        All our non-commercial resources are free to use under the 'Alein Phorsa Open License'. For specialized consulting and collaborative R&D projects, detailed terms and a fee structure are provided upon request. Transparency and mutual respect are the foundations of all our partnerships.
+                    </p>
+                    
+                </section>
+
+                <!-- 4. Our Team Section (Interpretation of "who us") -->
+                <section id="our-team-section" class="hidden content-card p-8 rounded-2xl shadow-2xl">
+                    <h2 class="text-4xl font-bold mb-6 text-white border-b-2 border-cyan-400 pb-2">Our Team (Who We Are)</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-navy-800 p-4 rounded-xl border border-blue-600">
+                            <h3 class="text-xl font-bold text-cyan-400">Jana Hamdy </h3>
+                            <p class="text-sm text-gray-300">Student in STEM Obour and Programmer.</p>
+                        </div>
+                        <div class="bg-navy-800 p-4 rounded-xl border border-blue-600">
+                            <h3 class="text-xl font-bold text-cyan-400">Mariam Ahmed </h3>
+                            <p class="text-sm text-gray-300">Student in STEM School and Programmer.</p>
+                        </div>
+                        <div class="bg-navy-800 p-4 rounded-xl border border-blue-600">
+                            <h3 class="text-xl font-bold text-cyan-400">Team Phorsa (The Collective)</h3>
+                            <p class="text-sm text-gray-300">A global network of developers, designers, and scientists contributing to the open-source mission.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 5. Interactive Quiz Section (The "Questions Page") -->
+                <section id="quiz-section" class="hidden content-card p-8 rounded-2xl shadow-2xl">
+                    <h2 class="text-4xl font-bold mb-6 text-white border-b-2 border-cyan-400 pb-2">Cosmic Guessing Game</h2>
+                    <p class="text-xl text-gray-200 mb-6">Enter the Knowledge to know the informations.</p>
+                    
+                    <div id="quiz-container">
+                        <!-- Quiz content will be injected here -->
+                    </div>
+
+                    <button id="next-question-btn" onclick="nextQuestion()" class="get-started-button text-white font-bold py-3 px-8 rounded-lg shadow-md mt-6 w-full md:w-auto">
+                        Next Question
+                    </button>
+                </section>
+
+                <!-- 6. Exoplanet Classifier Section -->
+                <section id="classifier-section" class="hidden content-card p-8 rounded-2xl shadow-2xl">
+                    <h2 class="text-4xl font-bold mb-6 text-white border-b-2 border-cyan-400 pb-2">Exoplanet Classifier (AI Powered)</h2>
+                    <p class="text-lg text-gray-200 mb-6">Enter the data of a potential exoplanet to classify it using our AI model. Try using the example data for **Hot Jupiter**: Orbital Period: **3.5** (days), Transit Duration: **4.0** (hours), Planetary Radius: **12.0** (Earth Radii), Stellar Temperature: **6000** (Kelvin), Stellar Mass: **1.0** (Solar Mass).</p>
+
+                    <form id="classifier-form" onsubmit="classifyExoplanet(event)" class="max-w-md mx-auto p-4 bg-gray-800 rounded-xl space-y-4 border border-blue-500">
+                        
+                        <div>
+                            <label for="orbital_period" class="block text-sm font-medium text-gray-300">Orbital Period (Days):</label>
+                            <input type="number" step="any" id="orbital_period" required class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-cyan-500 focus:border-cyan-500">
+                        </div>
+
+                        <div>
+                            <label for="transit_duration" class="block text-sm font-medium text-gray-300">Transit Duration (Hours):</label>
+                            <input type="number" step="any" id="transit_duration" required class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-cyan-500 focus:border-cyan-500">
+                        </div>
+
+                        <div>
+                            <label for="planetary_radius" class="block text-sm font-medium text-gray-300">Planetary Radius (Earth Radii):</label>
+                            <input type="number" step="any" id="planetary_radius" required class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-cyan-500 focus:border-cyan-500">
+                        </div>
+
+                        <div>
+                            <label for="stellar_temp" class="block text-sm font-medium text-gray-300">Stellar Temperature (Kelvin):</label>
+                            <input type="number" step="any" id="stellar_temp" required class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-cyan-500 focus:border-cyan-500">
+                        </div>
+
+                        <div>
+                            <label for="stellar_mass" class="block text-sm font-medium text-gray-300">Stellar Mass (Solar Mass):</label>
+                            <input type="number" step="any" id="stellar_mass" required class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-cyan-500 focus:border-cyan-500">
+                        </div>
+
+                        <button type="submit" id="predict-btn" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg w-full shadow-lg transition duration-150 font-bold">
+                            Predict Exoplanet Type
+                        </button>
+                    </form>
+
+                    <div id="classification-result" class="mt-8">
+                        <!-- Result and Loading messages appear here -->
+                    </div>
+                </section>
+
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 bg-opacity-90 py-4 text-center text-sm text-gray-500 border-t border-navy-500">
+            &copy; 2025 Alein Phorsa. ✨ Beyond Our Stars
+        </footer>
+
+    </div>
+
+    <script>
+        // --- Gemini AI Configuration ---
+        const apiKey = ""; 
+        const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + apiKey;
+
+        // --- Utility for Exponential Backoff (for robust API calls) ---
+        async function exponentialBackoffFetch(url, options, maxRetries = 5, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429 && response.ok) {
+                        return response;
+                    } else if (response.status === 429 && i < maxRetries - 1) {
+                        // console.log(`Rate limit exceeded. Retrying in ${delay / 1000}s...`);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2; // Exponential delay increase
+                        continue;
+                    } else {
+                        // console.error(`API request failed with status: ${response.status}`);
+                        throw new Error(`API request failed with status: ${response.status}`);
+                    }
+                } catch (error) {
+                    if (i < maxRetries - 1) {
+                        // console.error(`Fetch error. Retrying in ${delay / 1000}s...`, error);
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                        continue;
+                    } else {
+                        // console.error("Max retries reached. Failing request.", error);
+                        throw error;
+                    }
+                }
+            }
+        }
+
+
+        /**
+         * Classifies an exoplanet using the Gemini API based on input parameters.
+         * The model is constrained to return a structured JSON response.
+         */
+        async function classifyExoplanet(event) {
+            event.preventDefault(); 
+            
+            const resultDiv = document.getElementById('classification-result');
+            const btn = document.getElementById('predict-btn');
+
+            // 1. Collect and format data
+            const data = {
+                orbital_period: parseFloat(document.getElementById('orbital_period').value),
+                transit_duration: parseFloat(document.getElementById('transit_duration').value),
+                planetary_radius: parseFloat(document.getElementById('planetary_radius').value),
+                stellar_temp: parseFloat(document.getElementById('stellar_temp').value),
+                stellar_mass: parseFloat(document.getElementById('stellar_mass').value)
+            };
+
+            const userQuery = `Classify this exoplanet based on the following parameters: 
+                - Orbital Period: ${data.orbital_period} days
+                - Transit Duration: ${data.transit_duration} hours
+                - Planetary Radius: ${data.planetary_radius} Earth Radii
+                - Stellar Temperature: ${data.stellar_temp} Kelvin
+                - Stellar Mass: ${data.stellar_mass} Solar Masses
+                Provide the classification (e.g., Hot Jupiter, Super-Earth, Terrestrial, Gas Giant) and a scientific explanation.`;
+
+            // 2. Set loading state
+            btn.disabled = true;
+            btn.innerHTML = `<div class="spinner mx-auto"></div>`;
+            resultDiv.innerHTML = `<p class="text-lg text-cyan-400 text-center flex items-center justify-center">
+                                    <span class="mr-3">🔭</span> Analyzing data using AI, please wait...
+                                   </p>`;
+
+            // 3. Define the Structured JSON Schema for the response
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: "You are an expert exoplanet classification AI. Based on the provided physical data, classify the exoplanet into one category (e.g., 'Hot Jupiter', 'Super-Earth', 'Mini-Neptune', 'Terrestrial', 'Gas Giant') and provide a brief scientific explanation for the classification. Respond strictly in the required JSON format." }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            "ExoplanetType": { "type": "STRING", "description": "The primary classification of the exoplanet (e.g., Hot Jupiter)." },
+                            "Explanation": { "type": "STRING", "description": "A scientific explanation for the classification based on the input parameters." }
+                        },
+                        propertyOrdering: ["ExoplanetType", "Explanation"]
+                    }
+                }
+            };
+            
+            try {
+                // 4. Make the API call with backoff
+                const response = await exponentialBackoffFetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                
+                // 5. Parse the structured JSON response
+                const candidate = result.candidates?.[0];
+                let classificationText = "Classification failed: Invalid response format.";
+                let explanationText = "Could not retrieve the scientific explanation.";
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    try {
+                        const jsonString = candidate.content.parts[0].text;
+                        const parsedJson = JSON.parse(jsonString);
+                        classificationText = parsedJson.ExoplanetType || classificationText;
+                        explanationText = parsedJson.Explanation || explanationText;
+                    } catch (e) {
+                        // Fallback in case JSON parsing fails (unlikely with schema but good practice)
+                        classificationText = "Classification failed due to parsing error.";
+                        explanationText = candidate.content.parts[0].text; // Show raw text
+                    }
+                }
+
+                // 6. Display the result
+                resultDiv.innerHTML = `
+                    <div class="p-6 rounded-xl shadow-2xl bg-gradient-to-r from-blue-700 to-cyan-600 text-white space-y-4">
+                        <h3 class="text-3xl font-extrabold text-yellow-300">Classification Result</h3>
+                        <p class="text-xl font-medium">Type: <span class="text-white font-bold">${classificationText}</span></p>
+                        <hr class="border-t border-blue-400">
+                        <h4 class="text-lg font-semibold">Scientific Analysis:</h4>
+                        <p class="text-base leading-relaxed text-gray-100">${explanationText}</p>
+                    </div>
+                `;
+
+            } catch (error) {
+                console.error("API Error:", error);
+                resultDiv.innerHTML = `
+                    <div class="p-4 bg-red-800 rounded-lg text-white">
+                        <p class="font-bold">Error:</p>
+                        <p>Could not classify the exoplanet. Please check your network or try different input values. (See console for details).</p>
+                    </div>
+                `;
+            } finally {
+                // 7. Reset button state
+                btn.disabled = false;
+                btn.textContent = 'Predict Exoplanet Type';
+            }
+        }
+
+
+        // --- Single Page Navigation Logic ---
+
+        // Map section IDs to their DOM elements
+        const sections = {
+            'hero': document.getElementById('hero-section'),
+            'about-us': document.getElementById('about-us-section'),
+            'term-fues': document.getElementById('term-fues-section'),
+            'our-team': document.getElementById('our-team-section'),
+            'quiz': document.getElementById('quiz-section'),
+            'classifier': document.getElementById('classifier-section') 
+        };
+        
+        // Function to show the selected section and hide others
+        function showSection(sectionId) {
+            // Hide all sections first
+            for (const id in sections) {
+                if (sections[id]) {
+                    sections[id].classList.add('hidden');
+                }
+            }
+            
+            // Show the requested section
+            if (sections[sectionId]) {
+                sections[sectionId].classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top
+            }
+            // If quiz is shown, initialize the quiz content
+            if (sectionId === 'quiz') {
+                initQuiz();
+            }
+        }
+
+        // --- Quiz Logic ---
+        
+        const quizContainer = document.getElementById('quiz-container');
+        const nextQuestionBtn = document.getElementById('next-question-btn');
+        let currentQuestionIndex = 0;
+
+        const quizData = [
+            {
+                question: "Which planet in our solar system is known for having the most moons?",
+                answer: "Saturn"
+            },
+            {
+                question: "What is the name of the nearest major galaxy to the Milky Way?",
+                answer: "Andromeda"
+            },
+            {
+                question: "What unit of measure is used for astronomical distances, equivalent to the distance light travels in one year?",
+                answer: "Light-year"
+            },
+            {
+                question: "Which element is the primary component of the Sun?",
+                answer: "Hydrogen"
+            }
+        ];
+
+        function renderQuestion() {
+            if (currentQuestionIndex >= quizData.length) {
+                quizContainer.innerHTML = `
+                    <p class="text-2xl font-bold text-green-400">Quiz Complete! Thanks for playing!</p>
+                    <p class="text-lg mt-2">You can navigate back to the <button onclick="showSection('hero')" class="underline text-blue-400">Home</button> page.</p>
+                `;
+                nextQuestionBtn.classList.add('hidden');
+                return;
+            }
+
+            const data = quizData[currentQuestionIndex];
+            
+            quizContainer.innerHTML = `
+                <div id="q-${currentQuestionIndex}" class="p-6 border border-cyan-500 rounded-lg mb-4 bg-gray-800">
+                    <p class="text-xl font-semibold text-cyan-300 mb-4">Question ${currentQuestionIndex + 1}:</p>
+                    <p class="text-2xl font-bold text-white mb-6">${data.question}</p>
+                    
+                    <label for="guess-${currentQuestionIndex}" class="block text-lg font-medium text-gray-300 mb-2">Your Guess:</label>
+                    <input type="text" id="guess-${currentQuestionIndex}" placeholder="Type your cosmic guess here..."
+                        class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-white focus:ring-cyan-500 focus:border-cyan-500">
+                    
+                    <button onclick="revealAnswer(${currentQuestionIndex})" 
+                        class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-150">
+                        Reveal Answer
+                    </button>
+
+                    <div id="answer-box-${currentQuestionIndex}" class="hidden mt-4 p-4 border-t border-gray-600 bg-gray-700 rounded-lg">
+                        <p class="text-lg font-semibold text-red-400 mb-2">The Answer is...</p>
+                        <p class="text-2xl font-bold text-green-400">${data.answer}</p>
+                    </div>
+                </div>
+            `;
+            nextQuestionBtn.textContent = 'Next Question';
+            nextQuestionBtn.classList.remove('hidden');
+            nextQuestionBtn.onclick = nextQuestion; // Reset next button handler
+            nextQuestionBtn.disabled = true; // Disable until answer is revealed
+        }
+
+        function revealAnswer(index) {
+            const answerBox = document.getElementById(`answer-box-${index}`);
+            const guessInput = document.getElementById(`guess-${index}`);
+            
+            answerBox.classList.remove('hidden');
+            guessInput.disabled = true;
+            nextQuestionBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            renderQuestion();
+        }
+
+        // Initialize the first quiz question when the quiz section is first shown
+        function initQuiz() {
+            // Reset quiz if already completed
+            if (currentQuestionIndex >= quizData.length) {
+                currentQuestionIndex = 0;
+            }
+            renderQuestion();
+        }
+        
+        // Start on the Hero section
+        window.onload = () => showSection('hero');
+
+    </script>
+</body>
+</html>
